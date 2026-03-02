@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1a1a2e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Detector Billetes Demonetizados Bolivia</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23e74c3c'/%3E%3Ctext x='50' y='65' font-size='50' text-anchor='middle' fill='white'%3E💵%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23e74c3c'/%3E%3Ctext x='50' y='65' font-size='50' text-anchor='middle' fill='white'%3E💵%3C/text%3E%3C/svg%3E">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Tesseract.js v5 for OCR -->
+    <script src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js'></script>
+</head>
+<body>
+    <!-- Install Prompt -->
+    <div id="install-prompt" class="install-prompt hidden">
+        <div class="install-content">
+            <span class="install-icon">📲</span>
+            <p>Instala esta app para usarla sin conexión</p>
+            <button id="install-btn" class="btn btn-primary">Instalar</button>
+            <button id="install-dismiss" class="btn btn-text">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div id="help-modal" class="help-modal hidden">
+        <div class="help-content">
+            <div class="help-header">
+                <h2>📖 Guía de Instalación</h2>
+                <button id="help-close" class="btn btn-icon">✕</button>
+            </div>
+            <div class="help-body">
+                <p class="help-intro">Instala esta aplicación en tu dispositivo para usarla sin conexión a internet:</p>
+                
+                <div class="help-steps">
+                    <div class="help-step">
+                        <span class="step-number">1</span>
+                        <div class="step-content">
+                            <p><strong>Abre el menú del navegador</strong></p>
+                            <p>Toca los tres puntos (⋮) en la esquina superior derecha de Chrome</p>
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 50'%3E%3Crect width='200' height='50' rx='8' fill='%23333'/%3E%3Ccircle cx='170' cy='25' r='3' fill='white'/%3E%3Ccircle cx='180' cy='25' r='3' fill='white'/%3E%3Ccircle cx='190' cy='25' r='3' fill='white'/%3E%3C/svg%3E" alt="Menú Chrome" class="help-image">
+                        </div>
+                    </div>
+                    
+                    <div class="help-step">
+                        <span class="step-number">2</span>
+                        <div class="step-content">
+                            <p><strong>Selecciona "Agregar a la pantalla principal"</strong></p>
+                            <p>Busca esta opción en el menú desplegable</p>
+                            <div class="menu-item-demo">
+                                <span>📱</span>
+                                <span>Agregar a la pantalla pri...</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="help-step">
+                        <span class="step-number">3</span>
+                        <div class="step-content">
+                            <p><strong>Confirma la instalación</strong></p>
+                            <p>Toca "Instalar" en el cuadro de diálogo</p>
+                            <div class="install-dialog-demo">
+                                <div class="dialog-header">
+                                    <span class="app-icon">💵</span>
+                                    <div class="app-info">
+                                        <strong>Detector Billetes Demoneti...</strong>
+                                        <small>qhph534yie45k.ok.kimi.link</small>
+                                    </div>
+                                </div>
+                                <button class="btn-install-demo">Instalar</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="help-step">
+                        <span class="step-number">4</span>
+                        <div class="step-content">
+                            <p><strong>¡Listo!</strong></p>
+                            <p>La app aparecerá en tu pantalla principal y funcionará sin internet</p>
+                            <div class="home-screen-demo">
+                                <div class="app-icon-large">💵</div>
+                                <span>Detector BCB</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="help-note">
+                    <p>💡 <strong>Nota:</strong> Una vez instalada, puedes usar la aplicación sin conexión a internet. La app se actualizará automáticamente cuando haya una nueva versión disponible.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Update Notification -->
+    <div id="update-notification" class="update-notification hidden">
+        <div class="update-content">
+            <span>🔄</span>
+            <p>Nueva versión disponible</p>
+            <button id="update-btn" class="btn btn-primary btn-sm">Actualizar</button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="app-header">
+        <div class="header-content">
+            <span class="header-icon">💵</span>
+            <h1>Detector BCB</h1>
+            <div class="header-actions">
+                <!-- Mode Toggle -->
+                <button id="mode-toggle" class="btn btn-mode-toggle" title="Cambiar modo">
+                    <span id="mode-icon">📷</span>
+                    <span id="mode-text">Escanear</span>
+                </button>
+                <span class="offline-indicator" id="offline-indicator" title="Modo Offline">✓</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Scan Mode Section -->
+        <section id="scan-section" class="scan-section">
+            <!-- Camera Section -->
+            <div id="camera-section" class="camera-section">
+                <div class="camera-container">
+                    <!-- Video Preview -->
+                    <video id="camera-video" class="camera-video" autoplay playsinline muted></video>
+                    
+                    <!-- Canvas for frame capture (hidden) -->
+                    <canvas id="capture-canvas" class="hidden"></canvas>
+                    
+                    <!-- Scanning Overlay -->
+                    <div class="scan-overlay">
+                        <!-- Corner guides -->
+                        <div class="corner-guide top-left"></div>
+                        <div class="corner-guide top-right"></div>
+                        <div class="corner-guide bottom-left"></div>
+                        <div class="corner-guide bottom-right"></div>
+                        
+                        <!-- Scanning frame -->
+                        <div class="scan-frame">
+                            <div class="scan-line"></div>
+                        </div>
+                        
+                        <!-- Instructions -->
+                        <div class="scan-instructions">
+                            <p>Enfoca el número de serie del billete</p>
+                            <p class="scan-subtitle">Toca "Escanear" para analizar</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Camera Error Message -->
+                    <div id="camera-error" class="camera-error hidden">
+                        <span class="error-icon">📷❌</span>
+                        <p>No se pudo acceder a la cámara</p>
+                        <p class="error-sub">Usa el modo manual</p>
+                    </div>
+                </div>
+                
+                <!-- Denomination Selector -->
+                <div class="denomination-selector">
+                    <p class="selector-label">Denominación a verificar:</p>
+                    <div class="denomination-buttons">
+                        <button class="btn btn-denomination" data-value="10" title="Bs 10 - Azul">
+                            <span class="denom-color" style="background: #3498db;"></span>
+                            <span class="denom-value">Bs 10</span>
+                        </button>
+                        <button class="btn btn-denomination" data-value="20" title="Bs 20 - Naranja">
+                            <span class="denom-color" style="background: #e67e22;"></span>
+                            <span class="denom-value">Bs 20</span>
+                        </button>
+                        <button class="btn btn-denomination" data-value="50" title="Bs 50 - Morado">
+                            <span class="denom-color" style="background: #9b59b6;"></span>
+                            <span class="denom-value">Bs 50</span>
+                        </button>
+                    </div>
+                    <p class="selector-hint">Toca para seleccionar antes de escanear</p>
+                </div>
+
+                <!-- Camera Controls -->
+                <div class="camera-controls">
+                    <button id="toggle-camera-btn" class="btn btn-icon" title="Cambiar cámara">
+                        <span>🔄</span>
+                    </button>
+                    <button id="scan-btn" class="btn btn-scan">
+                        <span class="scan-icon">📷</span>
+                        <span>Escanear</span>
+                    </button>
+                    <button id="torch-btn" class="btn btn-icon" title="Linterna">
+                        <span>🔦</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Scanning Status -->
+            <div id="scan-status" class="scan-status hidden">
+                <div class="status-indicator scanning">
+                    <div class="spinner"></div>
+                    <span>Analizando...</span>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <section id="result-section" class="result-section hidden">
+                <div class="result-card" id="result-card">
+                    <div class="result-icon" id="result-icon">❓</div>
+                    <h2 class="result-title" id="result-title">Resultado</h2>
+                    <div class="result-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Denominación:</span>
+                            <span class="detail-value" id="result-denomination">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Número de Serie:</span>
+                            <span class="detail-value" id="result-serial">-</span>
+                        </div>
+                    </div>
+                    <p class="result-message" id="result-message"></p>
+                </div>
+                <button id="new-scan-btn" class="btn btn-secondary">Nuevo Escaneo</button>
+            </section>
+        </section>
+
+        <!-- Manual Mode Section (Hidden by default) -->
+        <section id="manual-section-view" class="manual-section-view hidden">
+            <div class="section-header">
+                <span class="section-icon">⌨️</span>
+                <h2>Entrada Manual</h2>
+            </div>
+            
+            <form id="manual-form" class="manual-form">
+                <div class="form-group">
+                    <label for="manual-denomination">Denominación del Billete</label>
+                    <select id="manual-denomination" class="form-control" required>
+                        <option value="">Selecciona...</option>
+                        <option value="10">Bs 10 (Azul)</option>
+                        <option value="20">Bs 20 (Naranja)</option>
+                        <option value="50">Bs 50 (Morado)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="manual-serial">Número de Serie</label>
+                    <input 
+                        type="text" 
+                        id="manual-serial" 
+                        class="form-control" 
+                        placeholder="Ej: 265310149 A"
+                        maxlength="12"
+                        required
+                    >
+                    <small class="form-hint">Ingresa los 9 dígitos + letra (opcional)</small>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block">
+                    <span>🔍</span> Verificar
+                </button>
+            </form>
+        </section>
+
+        <!-- Info Section (Always visible) -->
+        <section class="info-section">
+            <div class="info-card">
+                <h3>ℹ️ Información</h3>
+                <p>Esta aplicación verifica si un billete boliviano está demonetizado según los rangos oficiales del BCB.</p>
+                
+                <div class="test-cases">
+                    <h4>🧪 Casos de Prueba:</h4>
+                    <ul>
+                        <li><strong>Bs 20 - 094421535</strong> → <span class="text-danger">DEMONETIZADO</span></li>
+                        <li><strong>Bs 10 - 265310149</strong> → <span class="text-success">VÁLIDO</span></li>
+                    </ul>
+                </div>
+                
+                <div class="denomination-colors">
+                    <h4>🎨 Colores por Denominación:</h4>
+                    <div class="color-item">
+                        <span class="color-dot" style="background: #3498db;"></span>
+                        <span>Bs 10 - Azul</span>
+                    </div>
+                    <div class="color-item">
+                        <span class="color-dot" style="background: #e67e22;"></span>
+                        <span>Bs 20 - Naranja</span>
+                    </div>
+                    <div class="color-item">
+                        <span class="color-dot" style="background: #9b59b6;"></span>
+                        <span>Bs 50 - Morado</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <div class="footer-content">
+            <p>Detector de Billetes Demonetizados - Bolivia</p>
+            <div class="footer-actions">
+                <p class="footer-sub">Funciona sin conexión a internet</p>
+                <button id="help-btn" class="btn btn-help" title="Ayuda">❓</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>

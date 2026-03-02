@@ -1,0 +1,100 @@
+{
+  "name": "Detector Billetes Demonetizados Bolivia",
+  "short_name": "Detector BCB",
+  "description": "Aplicación para detectar billetes bolivianos demonetizados usando la cámara del dispositivo",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a1a2e",
+  "theme_color": "#1a1a2e",
+  "orientation": "portrait",
+  "scope": ".",
+  "lang": "es",
+  "dir": "ltr",
+  "categories": ["finance", "utilities", "productivity"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Crect width='72' height='72' rx='14' fill='%23e74c3c'/%3E%3Ctext x='36' y='50' font-size='36' text-anchor='middle' fill='white'%3E💵%3C/text%3E%3C/svg%3E",
+      "sizes": "72x72",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='19' fill='%23e74c3c'/%3E%3Ctext x='48' y='66' font-size='48' text-anchor='middle' fill='white'%3E💵%3C/text%3E%3C/svg%3E",
+      "sizes": "96x96",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='25' fill='%23e74c3c'/%3E%3Ctext x='64' y='88' font-size='64' text-anchor='middle' fill='white'%3E💵%3C/text%3E%3C/svg%3E",
+      "sizes": "128x128",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 144 144'%3E%3Crect width='144' height='144' rx='29' fill='%23e74c3c'/%3E%3Ctext x='72' y='99' font-size='72' text-anchor='middle' fill='white'%3E💵%3C/text%3E%3C/svg%3E",
+      "sizes": "144x144",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 152 152'%3E%3Crect width='152' height='152' rx='30' fill='%23e74c3c'/%3E%3Ctext x='76' y='104' font-size='76' text-anchor='middle' fill='white'%3E💵%3C/text%3E%3C/svg%3E",
+      "sizes": "152x152",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='38' fill='%23e74c3c'/%3E%3Ctext x='96' y='132' font-size='96' text-anchor='middle' fill='white'%3E💵%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 384 384'%3E%3Crect width='384' height='384' rx='77' fill='%23e74c3c'/%3E%3Ctext x='192' y='264' font-size='192' text-anchor='middle' fill='white'%3E💵%3C/text%3E%3C/svg%3E",
+      "sizes": "384x384",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='102' fill='%23e74c3c'/%3E%3Ctext x='256' y='352' font-size='256' text-anchor='middle' fill='white'%3E💵%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 640'%3E%3Crect width='320' height='640' fill='%231a1a2e'/%3E%3Crect x='20' y='100' width='280' height='200' rx='10' fill='%23000'/%3E%3Crect x='30' y='110' width='260' height='180' rx='5' fill='%23333'/%3E%3Ctext x='160' y='220' font-size='60' text-anchor='middle' fill='white'%3E📷%3C/text%3E%3Crect x='20' y='320' width='280' height='200' rx='10' fill='%232c3e50'/%3E%3Ctext x='160' y='420' font-size='20' text-anchor='middle' fill='white'%3EDetector BCB%3C/text%3E%3C/svg%3E",
+      "sizes": "320x640",
+      "type": "image/svg+xml",
+      "form_factor": "narrow"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Escanear Billete",
+      "short_name": "Escanear",
+      "description": "Abrir cámara para escanear un billete",
+      "url": "/?action=scan",
+      "icons": [
+        {
+          "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='19' fill='%233498db'/%3E%3Ctext x='48' y='66' font-size='48' text-anchor='middle' fill='white'%3E📷%3C/text%3E%3C/svg%3E",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "Verificación Manual",
+      "short_name": "Manual",
+      "description": "Ingresar número de serie manualmente",
+      "url": "/?action=manual",
+      "icons": [
+        {
+          "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='19' fill='%2327ae60'/%3E%3Ctext x='48' y='66' font-size='48' text-anchor='middle' fill='white'%3E⌨️%3C/text%3E%3C/svg%3E",
+          "sizes": "96x96"
+        }
+      ]
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false
+}
