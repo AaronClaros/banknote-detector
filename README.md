@@ -1,268 +1,273 @@
 # 💵 Detector Billetes Demonetizados Bolivia
 
-A Progressive Web App (PWA) designed to detect and verify Bolivian banknotes that have been demonetized using optical character recognition (OCR) and camera scanning.
+Una Aplicación Web Progresiva (PWA) diseñada para detectar y verificar billetes bolivianos demonetizados utilizando reconocimiento óptico de caracteres (OCR) y escaneo por cámara.
 
-![Status](https://img.shields.io/badge/version-1.0.0-blue)
-![License](https://img.shields.io/badge/license-MIT-green)
-![Language](https://img.shields.io/badge/language-Spanish-blue)
+![Estado](https://img.shields.io/badge/versión-1.0.0-blue)
+![Licencia](https://img.shields.io/badge/licencia-MIT-green)
+![Idioma](https://img.shields.io/badge/idioma-Español-blue)
 
-## 🎯 Project Overview
+## 🎯 Descripción del Proyecto
 
-This application helps Bolivian citizens verify whether banknotes are demonetized by scanning the serial number using their device's camera or entering it manually. The app works entirely offline after the initial load, making it accessible to anyone with a smartphone.
+Esta aplicación ayuda a los ciudadanos bolivianos a verificar si los billetes están demonetizados escaneando el número de serie utilizando la cámara de su dispositivo o ingresándolo manualmente. La aplicación funciona completamente sin conexión después de la carga inicial, lo que la hace accesible para cualquiera con un smartphone.
 
-**Supported Denominations:**
-- 🔵 **Bs 10** (Blue) - 12 demonetized ranges
-- 🟠 **Bs 20** (Orange) - 16 demonetized ranges  
-- 🟣 **Bs 50** (Purple) - 10 demonetized ranges
+**Denominaciones Soportadas:**
+- 🔵 **Bs 10** (Azul) - 12 rangos demonetizados
+- 🟠 **Bs 20** (Naranja) - 16 rangos demonetizados  
+- 🟣 **Bs 50** (Morado) - 10 rangos demonetizados
 
-## ✨ Features
+## ℹ️ Fuente de datos de nominaciones desmonetizadas: 
 
-### 📷 Camera Scanning
-- Real-time video stream from device camera
-- Automatic OCR using Tesseract.js for serial number recognition
-- Automatic image preprocessing for improved accuracy
-- Support for both front and rear cameras
-- Torch/flashlight toggle for low-light conditions
-- Corner guides for proper alignment
+**www.bcb.gob.bo**: 
+[28feb26 CP 9 BCB levanta inhabilitación Serie B](https://www.bcb.gob.bo/webdocs/files_noticias/28feb26%20CP%209%20BCB%20levanta%20inhabilitaci%C3%B3n%20Serie%20B.PDF)
 
-### ⌨️ Manual Entry Mode
-- Manual input for denomination and serial number
-- Useful when camera access is unavailable
-- Form validation and error handling
+## ✨ Características
 
-### 📡 Progressive Web App (PWA)
-- **Works offline** - Full functionality without internet connection
-- **Installable** - Can be installed on home screen like a native app
-- **Fast** - Cached assets load instantly
-- **Reliable** - Service Worker ensures consistent performance
+### 📷 Escaneo por Cámara
+- Flujo de video en tiempo real desde la cámara del dispositivo
+- OCR automático usando Tesseract.js para reconocimiento de número de serie
+- Preprocesamiento automático de imagen para mejorar la precisión
+- Soporte para cámaras frontal y trasera
+- Alternancia de linterna/flash para condiciones de poca luz
+- Guías de esquina para alineación adecuada
 
-### 🎨 User Interface
-- Clean, intuitive dark theme design
-- Spanish language support
-- Responsive design for all mobile devices
-- Real-time feedback and status indicators
-- Help modal with installation instructions
+### ⌨️ Modo de Entrada Manual
+- Entrada manual para denominación y número de serie
+- Útil cuando el acceso a la cámara no está disponible
+- Validación de formulario y manejo de errores
 
-### 🔄 Additional Features
-- Automatic update detection
-- Offline indicator
-- Retry logic for OCR processing
-- Debug logging system
-- Camera controls (flip between front/rear)
+### 📡 Aplicación Web Progresiva (PWA)
+- **Funciona sin conexión** - Funcionalidad completa sin conexión a internet
+- **Instalable** - Se puede instalar en la pantalla de inicio como una aplicación nativa
+- **Rápida** - Los activos en caché se cargan instantáneamente
+- **Confiable** - El Service Worker garantiza un rendimiento consistente
 
-## 🚀 Quick Start
+### 🎨 Interfaz de Usuario
+- Diseño de tema oscuro limpio e intuitivo
+- Soporte en idioma español
+- Diseño responsivo para todos los dispositivos móviles
+- Retroalimentación en tiempo real e indicadores de estado
+- Modal de ayuda con instrucciones de instalación
 
-### Using the Web App
+### 🔄 Características Adicionales
+- Detección automática de actualizaciones
+- Indicador de modo sin conexión
+- Lógica de reintento para procesamiento OCR
+- Sistema de registro de depuración
+- Controles de cámara (cambiar entre frontal/trasera)
 
-1. **Online Access**: Visit the application URL in your browser
-2. **Offline Installation**: Follow the on-screen prompt or tap "Instalar" to install as an app
+## 🚀 Inicio Rápido
 
-### Using the App
+### Usando la Aplicación Web
 
-#### Scan Mode (Camera)
-1. Allow camera access when prompted
-2. (Optional) Select the banknote denomination (Bs 10, 20, or 50)
-3. Position the serial number in the frame
-4. Tap "Escanear" (Scan) button
-5. View the result - DEMONETIZED (red) or VALID (green)
+1. **Acceso en Línea**: Visita la URL de la aplicación en tu navegador
+2. **Instalación sin Conexión**: Sigue el message en pantalla o toca "Instalar" para instalar como una aplicación
 
-#### Manual Mode (Keyboard)
-1. Tap the mode toggle button (⌨️) at the top
-2. Select the denomination from the dropdown
-3. Enter the serial number (9 digits + optional letter)
-4. Tap "Verificar" (Verify) to check
+### Usando la Aplicación
 
-## 🛠️ Technical Stack
+#### Modo Escaneo (Cámara)
+1. Permite el acceso a la cámara cuando se le solicite
+2. (Opcional) Selecciona la denominación del billete (Bs 10, 20 o 50)
+3. Coloca el número de serie en el marco
+4. Toca el botón "Escanear"
+5. Ver el resultado - DEMONETIZADO (rojo) o VÁLIDO (verde)
 
-### Frontend Technologies
-- **HTML5** - Semantic markup
-- **CSS3** - Responsive styling with CSS Grid and Flexbox
-- **JavaScript (ES6+)** - Vanilla JS, no frameworks
-- **WebRTC** - Camera access via `getUserMedia()` API
+#### Modo Manual (Teclado)
+1. Toca el botón de alternancia de modo (⌨️) en la parte superior
+2. Selecciona la denominación en el desplegable
+3. Ingresa el número de serie (9 dígitos + letra opcional)
+4. Toca "Verificar" para verificar
 
-### Key Libraries
-- **Tesseract.js v5** - OCR engine for text recognition
-  - Language: Spanish
-  - Character whitelist: Digits, letters, and spaces
+## 🛠️ Pila Tecnológica
+
+### Tecnologías Frontend
+- **HTML5** - Marcado semántico
+- **CSS3** - Estilo responsivo con CSS Grid y Flexbox
+- **JavaScript (ES6+)** - JS Vanilla, sin frameworks
+- **WebRTC** - Acceso a cámara vía API `getUserMedia()`
+
+### Librerías Principales
+- **Tesseract.js v5** - Motor OCR para reconocimiento de texto
+  - Idioma: Español
+  - Lista de caracteres permitidos: Dígitos, letras y espacios
   
-### PWA Technologies
-- **Service Worker** - Offline capability and caching strategy
-- **Web App Manifest** - PWA metadata and installation support
-- **Cache API** - Asset caching for offline use
+### Tecnologías PWA
+- **Service Worker** - Capacidad sin conexión y estrategia de almacenamiento en caché
+- **Manifiesto de Aplicación Web** - Metadatos de PWA y soporte de instalación
+- **API de Caché** - Almacenamiento en caché de activos para uso sin conexión
 
-## 📁 Project Structure
+## 📁 Estructura del Proyecto
 
 ```
 banknote-detector/
-├── index.html              # Main HTML file
-├── app.js                  # Application logic (1000+ lines)
-│   ├── Demonetization database
-│   ├── Camera functions
-│   ├── OCR and scanning
-│   ├── Event listeners
-│   └── UI functions
-├── styles.css              # Application styling
+├── index.html              # Archivo HTML principal
+├── app.js                  # Lógica de aplicación (1000+ líneas)
+│   ├── Base de datos de demonetización
+│   ├── Funciones de cámara
+│   ├── Escaneo y OCR
+│   ├── Escuchadores de eventos
+│   └── Funciones de interfaz de usuario
+├── styles.css              # Estilos de la aplicación
 ├── sw.js                   # Service Worker
-├── manifest.json           # PWA manifest
-├── LICENSE                 # MIT License
-└── README.md              # This file
+├── manifest.json           # Manifiesto de PWA
+├── LICENSE                 # Licencia MIT
+└── README.md              # Este archivo
 ```
 
-## 🔍 Code Architecture
+## 🔍 Arquitectura del Código
 
-### app.js Structure
-- **Demonetization Database** - Serial number ranges for each denomination
-- **App State** - Global application state management
-- **DOM Elements** - Centralized element references
-- **Initialization** - Service Worker, Camera, and Tesseract setup
-- **Camera Functions** - Video stream, torch, camera switching
-- **OCR Processing** - Image preprocessing and text recognition
-- **Demonetization Check** - Serial number validation against ranges
-- **UI Functions** - Result display, error handling, modals
-- **Offline Support** - Service Worker registration and updates
+### Estructura de app.js
+- **Base de Datos de Demonetización** - Rangos de números de serie para cada denominación
+- **Estado de la Aplicación** - Gestión global del estado de la aplicación
+- **Elementos del DOM** - Referencias centralizadas de elementos
+- **Inicialización** - Configuración de Service Worker, Cámara y Tesseract
+- **Funciones de Cámara** - Flujo de video, linterna, cambio de cámara
+- **Procesamiento OCR** - Preprocesamiento de imagen y reconocimiento de texto
+- **Verificación de Demonetización** - Validación de número de serie contra rangos
+- **Funciones de Interfaz de Usuario** - Visualización de resultados, manejo de errores, modales
+- **Soporte sin Conexión** - Registro de Service Worker y actualizaciones
 
-## 🎓 Key Functions
+## 🎓 Funciones Clave
 
-### Camera Management
-- `initCamera()` - Initialize video stream with optimal constraints
-- `toggleCamera()` - Switch between front and rear cameras
-- `toggleTorch()` - Control device flashlight
+### Gestión de Cámara
+- `initCamera()` - Inicializar flujo de video con restricciones óptimas
+- `toggleCamera()` - Cambiar entre cámaras frontal y trasera
+- `toggleTorch()` - Controlar la linterna del dispositivo
 
-### OCR Processing
-- `processFrame()` - Capture video frame and run OCR
-- `parseSerialNumber()` - Extract serial from OCR text (multiple patterns)
-- `parseDenomination()` - Detect denomination from OCR text
-- `preprocessImage()` - Enhance image for better OCR accuracy
+### Procesamiento OCR
+- `processFrame()` - Capturar fotograma de video y ejecutar OCR
+- `parseSerialNumber()` - Extraer número de serie del texto OCR (múltiples patrones)
+- `parseDenomination()` - Detectar denominación del texto OCR
+- `preprocessImage()` - Mejorar imagen para mejor precisión OCR
 
-### Validation
-- `isDemonetized()` - Check if serial number is in demonetized ranges
-- `handleScan()` - Core scanning workflow
-- `handleManualSubmit()` - Manual entry validation
+### Validación
+- `isDemonetized()` - Verificar si el número de serie está en rangos demonetizados
+- `handleScan()` - Flujo de escaneo central
+- `handleManualSubmit()` - Validación de entrada manual
 
-## 🌐 Browser Compatibility
+## 🌐 Compatibilidad del Navegador
 
-| Browser | Support | Notes |
+| Navegador | Soporte | Notas |
 |---------|---------|-------|
-| Chrome/Android | ✅ Full | Best experience, full PWA support |
-| Firefox/Mobile | ✅ Full | Good support |
-| Safari/iOS | ⚠️ Limited | PWA limitations, camera works |
-| Edge | ✅ Full | PWA support |
+| Chrome/Android | ✅ Completo | Mejor experiencia, soporte PWA completo |
+| Firefox/Mobile | ✅ Completo | Buen soporte |
+| Safari/iOS | ⚠️ Limitado | Limitaciones de PWA, funciona cámara |
+| Edge | ✅ Completo | Soporte PWA |
 
-**Requirements:**
-- Modern browser with ES6+ support
-- Camera permission (for scan mode)
-- ~10MB bandwidth for Tesseract.js download (first load only)
+**Requisitos:**
+- Navegador moderno con soporte ES6+
+- Permiso de cámara (para modo escaneo)
+- ~10MB de ancho de banda para descarga de Tesseract.js (solo primera carga)
 
-## 📊 Test Cases
+## 📊 Casos de Prueba
 
-Included test cases in the app for verification:
+Casos de prueba incluidos en la aplicación para verificación:
 
-| Denomination | Serial Number | Expected Result |
+| Denominación | Número de Serie | Resultado Esperado |
 |-------------|--------------|-----------------|
-| Bs 20 | 094421535 | 🔴 DEMONETIZED |
-| Bs 10 | 265310149 | 🟢 VALID |
+| Bs 20 | 094421535 | 🔴 DEMONETIZADO |
+| Bs 10 | 265310149 | 🟢 VÁLIDO |
 
-## 🔒 Privacy & Security
+## 🔒 Privacidad y Seguridad
 
-- **Client-side processing** - No data sent to external servers
-- **Offline functionality** - Works without internet connection
-- **No tracking** - No analytics or user tracking
-- **Open source** - Code is transparent and auditable
+- **Procesamiento del lado del cliente** - Sin envío de datos a servidores externos
+- **Funcionalidad sin conexión** - Funciona sin conexión a internet
+- **Sin seguimiento** - Sin analítica ni seguimiento de usuarios
+- **Código abierto** - El código es transparente y auditable
 
-## 🐛 Known Limitations
+## 🐛 Limitaciones Conocidas
 
-1. **OCR Accuracy** - Depends on:
-   - Image quality and lighting
-   - Serial number visibility
-   - Device camera capability
+1. **Precisión OCR** - Depende de:
+   - Calidad de imagen e iluminación
+   - Visibilidad del número de serie
+   - Capacidad de la cámara del dispositivo
    
-2. **iOS Safari** - Limited PWA features compared to Android
-3. **Torch Support** - Not available on all devices
-4. **Spanish Language** - OCR optimized for Spanish language text
+2. **Safari en iOS** - Características PWA limitadas en comparación con Android
+3. **Soporte de Linterna** - No disponible en todos los dispositivos
+4. **Idioma Español** - OCR optimizado para texto en idioma español
 
-## 🚀 Installation & Development
+## 🚀 Instalación y Desarrollo
 
-### Installation
+### Instalación
 ```bash
-# Clone the repository
-git clone https://github.com/yourusername/banknote-detector.git
+# Clonar el repositorio
+git clone https://github.com/tuusuario/banknote-detector.git
 cd banknote-detector
 
-# No build process required - vanilla JS project
-# Serve with any HTTP server:
+# No requiere proceso de compilación - proyecto JS vanilla
+# Servir con cualquier servidor HTTP:
 python -m http.server 8000
-# or
+# o
 npx http-server
 ```
 
-### Development Setup
-1. Use a modern code editor (VS Code recommended)
-2. Install a local server extension (Live Server)
-3. Serve the files over HTTPS for camera access
-4. Use browser DevTools for debugging
+### Configuración de Desarrollo
+1. Usa un editor de código moderno (VS Code recomendado)
+2. Instala una extensión de servidor local (Live Server)
+3. Sirve los archivos sobre HTTPS para acceso a cámara
+4. Usa DevTools del navegador para depuración
 
-### Service Worker Updates
-- SW automatically checks for updates every hour
-- Users are notified of new versions
-- Manual update via update button in notification
+### Actualizaciones de Service Worker
+- SW verifica actualizaciones automáticamente cada hora
+- Los usuarios son notificados de nuevas versiones
+- Actualización manual mediante botón de notificación
 
-## 📋 Demonetization Database
+## 📋 Base de Datos de Demonetización
 
-The application contains official demonetization ranges from the Banco Central de Bolivia (BCB):
+La aplicación contiene rangos de demonetización oficiales del Banco Central de Bolivia (BCB):
 
-### Bs 10 (Blue) - 12 Ranges
-- Example: 77100001-77550000
+### Bs 10 (Azul) - 12 Rangos
+- Ejemplo: 77100001-77550000
 
-### Bs 20 (Orange) - 16 Ranges
-- Example: 87280145-91646549
+### Bs 20 (Naranja) - 16 Rangos
+- Ejemplo: 87280145-91646549
 
-### Bs 50 (Purple) - 10 Ranges
-- Example: 67250001-67700000
+### Bs 50 (Morado) - 10 Rangos
+- Ejemplo: 67250001-67700000
 
-*Note: Database should be updated periodically with official BCB data*
+*Nota: La base de datos debe actualizarse periódicamente con datos oficiales del BCB*
 
-## 🤝 Contributing
+## 🤝 Contribuir
 
-To contribute or report issues:
-1. Fork the repository
-2. Create a feature branch
-3. Commit your changes
-4. Push to the branch
-5. Submit a Pull Request
+Para contribuir o reportar problemas:
+1. Haz un fork del repositorio
+2. Crea una rama de características
+3. Confirma tus cambios
+4. Empuja a la rama
+5. Envía un Pull Request
 
-## 📄 License
+## 📄 Licencia
 
-This project is licensed under the MIT License - see [LICENSE](LICENSE) file for details.
+Este proyecto está bajo licencia MIT - ver archivo [LICENSE](LICENSE) para más detalles.
 
-**Copyright © 2026 Kevin Aaron Herrera Claros**
+**Derechos de Autor © 2026 Kevin Aaron Herrera Claros**
 
-## 📧 Support
+## 📧 Soporte
 
-For questions, issues, or suggestions:
-- Open an issue on GitHub
-- Check the in-app help modal for usage instructions
-- Review browser console for debug logs
+Para preguntas, problemas o sugerencias:
+- Abre un issue en GitHub
+- Revisa el modal de ayuda en la aplicación para instrucciones de uso
+- Consulta la consola del navegador para registros de depuración
 
-## 🎯 Future Enhancements
+## 🎯 Mejoras Futuras
 
-Potential improvements for future versions:
-- [ ] Multi-language support (English, Portuguese, Quechua)
-- [ ] Real-time serial number validation during typing
-- [ ] Batch scanning mode for multiple banknotes
-- [ ] Export scan history (with privacy controls)
-- [ ] Biometric authentication
-- [ ] QR code scanning for additional verification
-- [ ] Integration with BCB API for real-time database updates
-- [ ] Accessibility improvements (WCAG 2.1)
+Mejoras potenciales para futuras versiones:
+- [ ] Soporte multiidioma (Inglés, Portugués, Quechua)
+- [ ] Validación de número de serie en tiempo real mientras se escribe
+- [ ] Modo de escaneo por lotes para múltiples billetes
+- [ ] Exportar historial de escaneo (con controles de privacidad)
+- [ ] Autenticación biométrica
+- [ ] Escaneo de código QR para verificación adicional
+- [ ] Integración con API del BCB para actualizaciones de base de datos en tiempo real
+- [ ] Mejoras de accesibilidad (WCAG 2.1)
 
-## 🙏 Acknowledgments
+## 🙏 Reconocimientos
 
-- **Tesseract.js** - Open-source OCR engine
-- **Banco Central de Bolivia** - Demonetization data
-- The Bolivian community for testing and feedback
+- **Tesseract.js** - Motor OCR de código abierto
+- **Banco Central de Bolivia** - Datos de demonetización
+- La comunidad boliviana por pruebas y retroalimentación
 
 ---
 
-**Made with ❤️ for Bolivia**
+**Hecho con ❤️ para Bolivia**
 
-*Last Updated: March 2026*
+*Última Actualización: Marzo 2026*
